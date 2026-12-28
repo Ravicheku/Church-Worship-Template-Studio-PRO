@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Church Worship Template Studio PRO v5 — TIRUVURU LEF</title>
+<title>Church Worship Template Studio PRO v6 — TIRUVURU LEF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&family=Ramabhadra&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&family=Ramabhadra&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
   :root {
@@ -65,7 +65,7 @@
 
   .layout {
     display: grid;
-    grid-template-columns: 370px 1fr;
+    grid-template-columns: 380px 1fr;
     gap: 20px;
     padding: 18px 22px;
     flex: 1;
@@ -110,13 +110,13 @@
   }
   input[type="text"], textarea, select {
     width: 100%;
-    padding: 9px 11px;
+    padding: 8px 10px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--text);
     font-family: inherit;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     outline: none;
   }
   input[type="range"] { width: 100%; accent-color: var(--accent); }
@@ -143,6 +143,23 @@
     flex-direction: column;
     gap: 8px;
   }
+  .qr-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #11151f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px;
+  }
+  .qr-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .qr-item:last-child { border-bottom: none; padding-bottom: 0; }
   .swatches { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); }
 
@@ -151,14 +168,14 @@
     border: none;
     border-radius: 8px;
     font-family: inherit;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
   }
   .btn-shuffle { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
   .btn-primary { background: var(--accent); color: #111; }
   .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-  .btn-sm { padding: 6px 10px; font-size: 0.75rem; }
+  .btn-sm { padding: 6px 10px; font-size: 0.74rem; }
 
   .gallery-header {
     display: flex;
@@ -179,7 +196,7 @@
   }
   .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 16px;
   }
   .sample-card {
@@ -206,15 +223,15 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--text); }
+  .check-row { display: flex; align-items: center; gap: 7px; font-size: 0.77rem; color: var(--text); }
   .check-row input { width: auto; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>✝ Church Worship Template Studio PRO v5</h1>
-  <span>Ref Style & BG • Text Resize • Move Position • Custom Colors • QR • Telugu</span>
+  <h1>✝ Church Worship Template Studio PRO v6</h1>
+  <span>20 Templates • Songs/Spotify/WhatsApp/Location QRs • Editable Verses • Ref Match</span>
 </header>
 
 <div class="tabs" id="catTabs">
@@ -269,21 +286,24 @@
     </div>
 
     <div>
-      <label>Telugu Bible Verse Preset</label>
-      <select id="versePreset" onchange="applyVersePreset()">
-        <option value="">-- Select Telugu Bible Verse --</option>
-        <option value="రండి, యెహోవాకు ఉత్సాహధ్వని చేయుదము; మన రక్షణదుర్గమును బట్టి సంతోషధ్వని చేయుదము. — కీర్తనలు 95:1">కీర్తనలు 95:1 (Worship Call)</option>
-        <option value="యెహోవా నా కాపరి, నాకు లేమి కలుగదు. — కీర్తనలు 23:1">కీర్తనలు 23:1 (Psalm 23:1)</option>
-        <option value="దేవుడు లోకమును ఎంతో ప్రేమించెను; కాగా ఆయన తన అద్వితీయకుమారునిగా పుట్టిన వానియందు విశ్వాసముంచు ప్రతివాడును నశింపక నిత్యజీవము పొందునట్లు ఆయనను అనుగ్రహించెను. — యోహాను 3:16">యోహాను 3:16 (John 3:16)</option>
-        <option value="నన్ను బలపరచువానియందే నేను సమస్తమును చేయగలను. — ఫిలిప్పీయులకు 4:13">ఫిలిప్పీయులకు 4:13 (Strength)</option>
-        <option value="నేటి దినమున దావీదు పట్టణమందు మీకొరకు రక్షకుడు పుట్టియున్నాడు; ఈయన ప్రభువైన క్రీస్తు. — లూకా 2:11">లూకా 2:11 (Christmas)</option>
-        <option value="ఆయన ఇక్కడ లేడు; తాను చెప్పినట్టే ఆయన లేచియున్నాడు. — మత్తయి 28:6">మత్తయి 28:6 (Easter / Resurrection)</option>
-        <option value="నీరులేని ఎడారిలో నిన్ను నడిపించు యెహోవా నీకు తోడుగా ఉండును. — యెషయా 58:11">యెషయా 58:11 (Fasting & Prayer)</option>
-      </select>
+      <label>Telugu Bible Verse Preset (Select & Edit Below)</label>
+      <div style="display:flex; gap:6px;">
+        <select id="versePreset" onchange="applyVersePreset()" style="flex:1;">
+          <option value="">-- Select Telugu Bible Verse --</option>
+          <option value="రండి, యెహోవాకు ఉత్సాహధ్వని చేయుదము; మన రక్షణదుర్గమును బట్టి సంతోషధ్వని చేయుదము. — కీర్తనలు 95:1">కీర్తనలు 95:1 (Worship Call)</option>
+          <option value="యెహోవా నా కాపరి, నాకు లేమి కలుగదు. — కీర్తనలు 23:1">కీర్తనలు 23:1 (Psalm 23:1)</option>
+          <option value="దేవుడు లోకమును ఎంతో ప్రేమించెను; కాగా ఆయన తన అద్వితీయకుమారునిగా పుట్టిన వానియందు విశ్వాసముంచు ప్రతివాడును నశింపక నిత్యజీవము పొందునట్లు ఆయనను అనుగ్రహించెను. — యోహాను 3:16">యోహాను 3:16 (John 3:16)</option>
+          <option value="నన్ను బలపరచువానియందే నేను సమస్తమును చేయగలను. — ఫిలిప్పీయులకు 4:13">ఫిలిప్పీయులకు 4:13 (Strength)</option>
+          <option value="నేటి దినమున దావీదు పట్టణమందు మీకొరకు రక్షకుడు పుట్టియున్నాడు; ఈయన ప్రభువైన క్రీస్తు. — లూకా 2:11">లూకా 2:11 (Christmas)</option>
+          <option value="ఆయన ఇక్కడ లేడు; తాను చెప్పినట్టే ఆయన లేచియున్నాడు. — మత్తయి 28:6">మత్తయి 28:6 (Easter / Resurrection)</option>
+          <option value="నీరులేని ఎడారిలో నిన్ను నడిపించు యెహోవా నీకు తోడుగా ఉండును. — యెషయా 58:11">యెషయా 58:11 (Fasting & Prayer)</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" onclick="clearVerse()" title="Clear verse">Clear</button>
+      </div>
     </div>
 
     <div>
-      <label>Main Content / Bible Verse / Message</label>
+      <label>Editable Bible Verse / Message (Type or Edit Freely)</label>
       <textarea id="content">రండి, యెహోవాకు ఉత్సాహధ్వని చేయుదము; మన రక్షణదుర్గమును బట్టి సంతోషధ్వని చేయుదము. — కీర్తనలు 95:1</textarea>
     </div>
     <div class="row-2">
@@ -294,6 +314,39 @@
       <div>
         <label>Venue (Optional)</label>
         <input type="text" id="venue" value="Tiruvuru, AP" />
+      </div>
+    </div>
+
+    <!-- MULTI QR CODES SECTION -->
+    <div class="section-title">Multi QR Codes (Songs • Spotify • WhatsApp • Location)</div>
+    <div class="qr-grid">
+      <div class="qr-item">
+        <div class="check-row">
+          <input type="checkbox" id="showQrSongs" checked onchange="renderCurrentBatch()" />
+          <label for="showQrSongs" style="margin:0; cursor:pointer; font-weight:600;">📖 Songs Book QR</label>
+        </div>
+        <input type="text" id="qrUrlSongs" placeholder="https://ravicheku.github.io/..." value="https://ravicheku.github.io/" />
+      </div>
+      <div class="qr-item">
+        <div class="check-row">
+          <input type="checkbox" id="showQrSpotify" onchange="renderCurrentBatch()" />
+          <label for="showQrSpotify" style="margin:0; cursor:pointer; font-weight:600;">🎵 Spotify QR</label>
+        </div>
+        <input type="text" id="qrUrlSpotify" placeholder="https://open.spotify.com/..." value="" />
+      </div>
+      <div class="qr-item">
+        <div class="check-row">
+          <input type="checkbox" id="showQrWhatsapp" onchange="renderCurrentBatch()" />
+          <label for="showQrWhatsapp" style="margin:0; cursor:pointer; font-weight:600;">💬 WhatsApp Channel QR</label>
+        </div>
+        <input type="text" id="qrUrlWhatsapp" placeholder="https://whatsapp.com/channel/..." value="" />
+      </div>
+      <div class="qr-item">
+        <div class="check-row">
+          <input type="checkbox" id="showQrLocation" onchange="renderCurrentBatch()" />
+          <label for="showQrLocation" style="margin:0; cursor:pointer; font-weight:600;">📍 Location (Google Maps) QR</label>
+        </div>
+        <input type="text" id="qrUrlLocation" placeholder="https://maps.app.goo.gl/..." value="" />
       </div>
     </div>
 
@@ -354,7 +407,7 @@
       <label for="useCustomColors" style="margin:0; cursor:pointer;">Apply my custom colors above</label>
     </div>
 
-    <div class="section-title">Platform Size & Assets</div>
+    <div class="section-title">Platform Size & Images</div>
     <div>
       <label>YouTube / Spotify / Social Media Size</label>
       <select id="size" onchange="renderCurrentBatch()">
@@ -380,24 +433,16 @@
       <label>Church Logo (Optional)</label>
       <input type="file" id="logoFile" accept="image/*" />
     </div>
-    <div>
-      <label>Songs Book QR Code URL</label>
-      <input type="text" id="qrUrl" placeholder="https://ravicheku.github.io/..." value="https://ravicheku.github.io/" />
-    </div>
-    <div class="check-row">
-      <input type="checkbox" id="showQr" checked onchange="renderCurrentBatch()" />
-      <label for="showQr" style="margin:0; cursor:pointer;">Show "Scan for Songs Book" QR Code</label>
-    </div>
 
-    <button class="btn btn-shuffle" onclick="generateNewBatch()">🎲 Generate New Random Styles</button>
-    <button class="btn btn-primary" onclick="renderCurrentBatch()">Update Current Templates</button>
+    <button class="btn btn-shuffle" onclick="generateNewBatch()">🎲 Generate 20 New Random Styles</button>
+    <button class="btn btn-primary" onclick="renderCurrentBatch()">Update Current 20 Templates</button>
     <button class="btn btn-secondary" onclick="clearUploads()">Clear All Uploaded Images</button>
   </div>
 
   <div class="gallery-wrap">
     <div class="gallery-header">
-      <h2>Generated Samples (Click Download PNG on any style)</h2>
-      <span class="batch-pill" id="batchLabel">Sunday Worship • Batch #1</span>
+      <h2>20 Generated Samples (Click Download PNG on any style)</h2>
+      <span class="batch-pill" id="batchLabel">Sunday Worship • 20 Templates</span>
     </div>
     <div class="gallery" id="gallery"></div>
   </div>
@@ -411,11 +456,16 @@ const CATEGORY_DATA = {
     titleScript: 'Worship',
     content: 'రండి, యెహోవాకు ఉత్సాహధ్వని చేయుదము; మన రక్షణదుర్గమును బట్టి సంతోషధ్వని చేయుదము. — కీర్తనలు 95:1',
     palettes: [
-      { name: 'Royal Gold', c1: '#1d2438', c2: '#090b12', panelBg: '#0c101a', accent: '#e5c158', text: '#f8fafc', muted: '#cbd5e1', bannerText: '#111' },
-      { name: 'Deep Ocean', c1: '#1e3a8a', c2: '#0b1120', panelBg: '#0f172a', accent: '#fbbf24', text: '#f8fafc', muted: '#cbd5e1', bannerText: '#0b1120' },
-      { name: 'Clean Ivory', c1: '#f8fafc', c2: '#e2e8f0', panelBg: '#ffffff', accent: '#1e3a8a', text: '#0f172a', muted: '#475569', bannerText: '#fff', light: true },
-      { name: 'Midnight Violet', c1: '#311b63', c2: '#0b0618', panelBg: '#13092b', accent: '#38bdf8', text: '#f5f3ff', muted: '#c4b5fd', bannerText: '#0b1120' },
-      { name: 'Sapphire Sky', c1: '#0c4a6e', c2: '#082f49', panelBg: '#071f30', accent: '#7dd3fc', text: '#f0f9ff', muted: '#bae6fd', bannerText: '#082f49' }
+      { name: 'Royal Gold', c1: '#1d2438', c2: '#090b12', accent: '#e5c158', text: '#f8fafc', muted: '#cbd5e1', bannerText: '#111' },
+      { name: 'Deep Ocean', c1: '#1e3a8a', c2: '#0b1120', accent: '#fbbf24', text: '#f8fafc', muted: '#cbd5e1', bannerText: '#0b1120' },
+      { name: 'Clean Ivory', c1: '#f8fafc', c2: '#e2e8f0', accent: '#1e3a8a', text: '#0f172a', muted: '#475569', bannerText: '#fff', light: true },
+      { name: 'Midnight Violet', c1: '#311b63', c2: '#0b0618', accent: '#38bdf8', text: '#f5f3ff', muted: '#c4b5fd', bannerText: '#0b1120' },
+      { name: 'Sapphire Sky', c1: '#0c4a6e', c2: '#082f49', accent: '#7dd3fc', text: '#f0f9ff', muted: '#bae6fd', bannerText: '#082f49' },
+      { name: 'Crimson Grace', c1: '#5c1420', c2: '#190508', accent: '#f3d085', text: '#fff1f2', muted: '#fecdd3', bannerText: '#111' },
+      { name: 'Emerald Sanctuary', c1: '#0f3d36', c2: '#051714', accent: '#6ee7b7', text: '#ecfdf5', muted: '#d1fae5', bannerText: '#052e16' },
+      { name: 'Dawn Amber', c1: '#4b2c20', c2: '#140c0a', accent: '#fbbf24', text: '#fff7ed', muted: '#fed7aa', bannerText: '#111' },
+      { name: 'Rose Gold', c1: '#4a1d2e', c2: '#17080e', accent: '#fda4af', text: '#fff1f2', muted: '#ffe4e6', bannerText: '#1f080e' },
+      { name: 'Slate Minimal', c1: '#f1f5f9', c2: '#cbd5e1', accent: '#0f172a', text: '#0f172a', muted: '#334155', bannerText: '#fff', light: true }
     ]
   },
   christmas: {
@@ -424,10 +474,11 @@ const CATEGORY_DATA = {
     titleScript: 'Christmas',
     content: 'నేటి దినమున దావీదు పట్టణమందు మీకొరకు రక్షకుడు పుట్టియున్నాడు; ఈయన ప్రభువైన క్రీస్తు. — లూకా 2:11',
     palettes: [
-      { name: 'Christmas Crimson', c1: '#7f1d1d', c2: '#250606', panelBg: '#360909', accent: '#fde047', text: '#fff7ed', muted: '#fecaca', bannerText: '#111' },
-      { name: 'Pine & Gold', c1: '#14532d', c2: '#052010', panelBg: '#082f18', accent: '#facc15', text: '#f0fdf4', muted: '#bbf7d0', bannerText: '#111' },
-      { name: 'Winter Pearl', c1: '#f1f5f9', c2: '#cbd5e1', panelBg: '#ffffff', accent: '#b91c1c', text: '#0f172a', muted: '#475569', bannerText: '#fff', light: true },
-      { name: 'Starlight Night', c1: '#1e1b4b', c2: '#09071d', panelBg: '#121036', accent: '#f59e0b', text: '#fffbeb', muted: '#fde68a', bannerText: '#111' }
+      { name: 'Christmas Crimson', c1: '#7f1d1d', c2: '#250606', accent: '#fde047', text: '#fff7ed', muted: '#fecaca', bannerText: '#111' },
+      { name: 'Pine & Gold', c1: '#14532d', c2: '#052010', accent: '#facc15', text: '#f0fdf4', muted: '#bbf7d0', bannerText: '#111' },
+      { name: 'Winter Pearl', c1: '#f1f5f9', c2: '#cbd5e1', accent: '#b91c1c', text: '#0f172a', muted: '#475569', bannerText: '#fff', light: true },
+      { name: 'Starlight Night', c1: '#1e1b4b', c2: '#09071d', accent: '#f59e0b', text: '#fffbeb', muted: '#fde68a', bannerText: '#111' },
+      { name: 'Velvet Berry', c1: '#831843', c2: '#260613', accent: '#fbcfe8', text: '#fdf2f8', muted: '#fbcfe8', bannerText: '#260613' }
     ]
   },
   festivals: {
@@ -436,10 +487,11 @@ const CATEGORY_DATA = {
     titleScript: 'Risen',
     content: 'ఆయన ఇక్కడ లేడు; తాను చెప్పినట్టే ఆయన లేచియున్నాడు. — మత్తయి 28:6',
     palettes: [
-      { name: 'Easter Dawn', c1: '#78350f', c2: '#1c0b03', panelBg: '#2e1406', accent: '#fde047', text: '#fffbeb', muted: '#fed7aa', bannerText: '#111' },
-      { name: 'Royal Purple', c1: '#4c1d95', c2: '#170830', panelBg: '#240d4a', accent: '#f9a8d4', text: '#fdf4ff', muted: '#e9d5ff', bannerText: '#1e1b4b' },
-      { name: 'Pure Grace', c1: '#fef3c7', c2: '#fde68a', panelBg: '#fffbeb', accent: '#78350f', text: '#451a03', muted: '#78350f', bannerText: '#fff', light: true },
-      { name: 'Emerald Victory', c1: '#0f3d36', c2: '#051714', panelBg: '#07221e', accent: '#6ee7b7', text: '#ecfdf5', muted: '#d1fae5', bannerText: '#052e16' }
+      { name: 'Easter Dawn', c1: '#78350f', c2: '#1c0b03', accent: '#fde047', text: '#fffbeb', muted: '#fed7aa', bannerText: '#111' },
+      { name: 'Royal Purple', c1: '#4c1d95', c2: '#170830', accent: '#f9a8d4', text: '#fdf4ff', muted: '#e9d5ff', bannerText: '#1e1b4b' },
+      { name: 'Pure Grace', c1: '#fef3c7', c2: '#fde68a', accent: '#78350f', text: '#451a03', muted: '#78350f', bannerText: '#fff', light: true },
+      { name: 'Emerald Victory', c1: '#0f3d36', c2: '#051714', accent: '#6ee7b7', text: '#ecfdf5', muted: '#d1fae5', bannerText: '#052e16' },
+      { name: 'Sky Glory', c1: '#0369a1', c2: '#082f49', accent: '#fef08a', text: '#f0f9ff', muted: '#bae6fd', bannerText: '#082f49' }
     ]
   },
   meetings: {
@@ -448,10 +500,11 @@ const CATEGORY_DATA = {
     titleScript: 'Prayer',
     content: 'నీరులేని ఎడారిలో నిన్ను నడిపించు యెహోవా నీకు తోడుగా ఉండును. — యెషయా 58:11',
     palettes: [
-      { name: 'Fire Revival', c1: '#9a3412', c2: '#270b03', panelBg: '#3b1206', accent: '#fdba74', text: '#fff7ed', muted: '#ffedd5', bannerText: '#1c0702' },
-      { name: 'Obsidian Pro', c1: '#27272a', c2: '#09090b', panelBg: '#121215', accent: '#38bdf8', text: '#fafafa', muted: '#a1a1aa', bannerText: '#09090b' },
-      { name: 'Teal Worship', c1: '#115e59', c2: '#042f2e', panelBg: '#083a38', accent: '#5eead4', text: '#f0fdfa', muted: '#ccfbf1', bannerText: '#042f2e' },
-      { name: 'Wine Velvet', c1: '#5c1420', c2: '#190508', panelBg: '#24080d', accent: '#f3d085', text: '#fff1f2', muted: '#fecdd3', bannerText: '#111' }
+      { name: 'Fire Revival', c1: '#9a3412', c2: '#270b03', accent: '#fdba74', text: '#fff7ed', muted: '#ffedd5', bannerText: '#1c0702' },
+      { name: 'Obsidian Pro', c1: '#27272a', c2: '#09090b', accent: '#38bdf8', text: '#fafafa', muted: '#a1a1aa', bannerText: '#09090b' },
+      { name: 'Teal Worship', c1: '#115e59', c2: '#042f2e', accent: '#5eead4', text: '#f0fdfa', muted: '#ccfbf1', bannerText: '#042f2e' },
+      { name: 'Wine Velvet', c1: '#5c1420', c2: '#190508', accent: '#f3d085', text: '#fff1f2', muted: '#fecdd3', bannerText: '#111' },
+      { name: 'Cobalt Night', c1: '#1e3a8a', c2: '#0a0f24', accent: '#93c5fd', text: '#eff6ff', muted: '#bfdbfe', bannerText: '#0a0f24' }
     ]
   }
 };
@@ -462,7 +515,11 @@ const LAYOUTS = [
   { id: 'split-card', label: 'Split Accent Card' },
   { id: 'circle-halo', label: 'Circle Cross Halo' },
   { id: 'arch-glass', label: 'Cathedral Arch' },
-  { id: 'solid-banner', label: 'Modern Solid Banner' }
+  { id: 'solid-banner', label: 'Modern Solid Banner' },
+  { id: 'diagonal-ribbon', label: 'Diagonal Ribbon' },
+  { id: 'minimal-frame', label: 'Minimal Double Frame' },
+  { id: 'corner-brackets', label: 'Editorial Brackets' },
+  { id: 'spotlight-glow', label: 'Stage Spotlight' }
 ];
 
 const BOLD_FONTS = ['Anton', 'Bebas Neue', 'Cinzel', 'Montserrat'];
@@ -500,6 +557,11 @@ function resetPositionAndColors() {
   document.getElementById('useCustomColors').checked = false;
   updateSliders();
 }
+function clearVerse() {
+  document.getElementById('versePreset').value = '';
+  document.getElementById('content').value = '';
+  renderCurrentBatch();
+}
 
 function extractPaletteFromImage(img) {
   const c = document.createElement('canvas');
@@ -532,7 +594,6 @@ function extractPaletteFromImage(img) {
     name: 'Matched from Ref',
     c1: isLight ? sorted[0].hex : mid.hex,
     c2: isLight ? '#e2e8f0' : darkest.hex,
-    panelBg: isLight ? '#ffffff' : darkest.hex,
     accent: vibrant.sat > 0.2 ? vibrant.hex : '#e5c158',
     text: isLight ? '#0f172a' : '#f8fafc',
     muted: isLight ? '#334155' : '#e2e8f0',
@@ -593,22 +654,39 @@ function generateNewBatch() {
   batchCount++;
   const pals = CATEGORY_DATA[currentCat].palettes;
   currentBatch = [];
-  for (let i = 0; i < 6; i++) {
-    const p = extractedRefPalette ? extractedRefPalette : pals[i % pals.length];
+  for (let i = 0; i < 20; i++) {
+    const p = extractedRefPalette && i < 10 ? extractedRefPalette : pals[i % pals.length];
     const l = LAYOUTS[i % LAYOUTS.length];
     currentBatch.push({
       id: `${currentCat}-${l.id}-${i}`,
-      name: `${p.name}`,
-      sub: `${l.label}`,
+      name: `${p.name} #${i + 1}`,
+      sub: `${l.label} • ${BOLD_FONTS[i % BOLD_FONTS.length]}`,
       layout: l.id,
-      boldFont: pick(BOLD_FONTS),
-      scriptFont: pick(SCRIPT_FONTS),
+      boldFont: BOLD_FONTS[(i + batchCount) % BOLD_FONTS.length],
+      scriptFont: SCRIPT_FONTS[(i + batchCount) % SCRIPT_FONTS.length],
       ...p
     });
   }
   const tag = extractedRefPalette ? 'Ref Matched' : CATEGORY_DATA[currentCat].label;
-  document.getElementById('batchLabel').textContent = `${tag} • Batch #${batchCount}`;
+  document.getElementById('batchLabel').textContent = `${tag} • Batch #${batchCount} (20 Templates)`;
   renderCurrentBatch();
+}
+
+function getActiveQRs() {
+  const list = [];
+  if (document.getElementById('showQrSongs').checked && document.getElementById('qrUrlSongs').value.trim()) {
+    list.push({ label: 'SONGS BOOK', url: document.getElementById('qrUrlSongs').value.trim() });
+  }
+  if (document.getElementById('showQrSpotify').checked && document.getElementById('qrUrlSpotify').value.trim()) {
+    list.push({ label: 'SPOTIFY', url: document.getElementById('qrUrlSpotify').value.trim() });
+  }
+  if (document.getElementById('showQrWhatsapp').checked && document.getElementById('qrUrlWhatsapp').value.trim()) {
+    list.push({ label: 'WHATSAPP', url: document.getElementById('qrUrlWhatsapp').value.trim() });
+  }
+  if (document.getElementById('showQrLocation').checked && document.getElementById('qrUrlLocation').value.trim()) {
+    list.push({ label: 'LOCATION', url: document.getElementById('qrUrlLocation').value.trim() });
+  }
+  return list;
 }
 
 function getInputs() {
@@ -632,8 +710,7 @@ function getInputs() {
     useCustomColors: document.getElementById('useCustomColors').checked,
     customTextColor: document.getElementById('customTextColor').value,
     customAccentColor: document.getElementById('customAccentColor').value,
-    qrUrl: document.getElementById('qrUrl').value.trim(),
-    showQr: document.getElementById('showQr').checked,
+    qrs: getActiveQRs(),
     w, h
   };
 }
@@ -728,31 +805,43 @@ function drawLogoAndChurch(ctx, accent, x, y, s) {
   ctx.restore();
 }
 
-function drawQrCode(ctx, data, w, h, s, onBanner) {
-  if (!data.showQr || !data.qrUrl || typeof qrcode === 'undefined') return false;
-  try {
-    const qr = qrcode(0, 'M'); qr.addData(data.qrUrl); qr.make();
-    const count = qr.getModuleCount();
-    const qrSize = 104 * s, pad = 10 * s;
-    const x = w - qrSize - pad - 40 * s;
-    const y = onBanner ? (h * 0.89 - qrSize / 2 - 8 * s) : (h - qrSize - pad - 46 * s);
-    ctx.save();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.roundRect(x - pad, y - pad, qrSize + pad * 2, qrSize + pad * 2 + 20 * s, 10 * s); ctx.fill();
-    const cell = qrSize / count;
-    ctx.fillStyle = '#0f172a';
-    for (let r = 0; r < count; r++) {
-      for (let c = 0; c < count; c++) {
-        if (qr.isDark(r, c)) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+/* DRAW 1 TO 4 QR CODES SIDE-BY-SIDE */
+function drawMultiQrCodes(ctx, qrs, w, h, s, onBanner) {
+  if (!qrs.length || typeof qrcode === 'undefined') return 0;
+  const countQ = qrs.length;
+  const qrSize = (countQ >= 3 ? 74 : countQ === 2 ? 86 : 98) * s;
+  const pad = 7 * s;
+  const gap = 12 * s;
+  const labelH = 18 * s;
+  const boxW = qrSize + pad * 2;
+  const boxH = qrSize + pad * 2 + labelH;
+  const y = onBanner ? (h * 0.89 - boxH / 2) : (h - boxH - 28 * s);
+  let curX = w - 34 * s - boxW;
+
+  for (let i = countQ - 1; i >= 0; i--) {
+    const item = qrs[i];
+    try {
+      const qr = qrcode(0, 'M'); qr.addData(item.url); qr.make();
+      const mCount = qr.getModuleCount();
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.roundRect(curX, y, boxW, boxH, 8 * s); ctx.fill();
+      const cell = qrSize / mCount;
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < mCount; r++) {
+        for (let c = 0; c < mCount; c++) {
+          if (qr.isDark(r, c)) ctx.fillRect(curX + pad + c * cell, y + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+        }
       }
-    }
-    ctx.fillStyle = '#0f172a';
-    ctx.font = `700 ${Math.round(12 * s)}px "Poppins", sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('SONGS BOOK QR', x + qrSize / 2, y + qrSize + 14 * s);
-    ctx.restore();
-    return true;
-  } catch (e) { return false; }
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 ${Math.round((countQ >= 3 ? 9.5 : 11) * s)}px "Poppins", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(item.label, curX + boxW / 2, y + pad + qrSize + 13 * s);
+      ctx.restore();
+    } catch (e) {}
+    curX -= (boxW + gap);
+  }
+  return countQ * (boxW + gap);
 }
 
 function drawSpeakerCircle(ctx, cx, cy, r, accent) {
@@ -774,7 +863,7 @@ function drawTemplate(canvas, theme, data) {
   const pad = Math.round(64 * s);
   const textCol = data.useCustomColors ? data.customTextColor : theme.text;
   const accentCol = data.useCustomColors ? data.customAccentColor : theme.accent;
-  const hasQr = Boolean(data.showQr && data.qrUrl && typeof qrcode !== 'undefined');
+  const hasQr = data.qrs.length > 0 && typeof qrcode !== 'undefined';
   const onBanner = theme.layout === 'solid-banner';
 
   paintBg(ctx, theme, data, w, h);
@@ -800,6 +889,31 @@ function drawTemplate(canvas, theme, data) {
     ctx.save(); ctx.beginPath(); ctx.arc(cx, h * 0.36, 250 * s, 0, Math.PI * 2);
     ctx.strokeStyle = accentCol; ctx.globalAlpha = 0.22; ctx.lineWidth = 10 * s; ctx.stroke(); ctx.restore();
   }
+  if (theme.layout === 'diagonal-ribbon') {
+    ctx.save(); ctx.fillStyle = accentCol; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w * 0.22, 0); ctx.lineTo(0, h * 0.22); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  if (theme.layout === 'minimal-frame') {
+    ctx.save(); ctx.strokeStyle = accentCol; ctx.globalAlpha = 0.5; ctx.lineWidth = 3 * s;
+    ctx.strokeRect(pad * 0.55, pad * 0.55, w - pad * 1.1, h - pad * 1.1);
+    ctx.globalAlpha = 0.25; ctx.strokeRect(pad * 0.72, pad * 0.72, w - pad * 1.44, h - pad * 1.44);
+    ctx.restore();
+  }
+  if (theme.layout === 'corner-brackets') {
+    const b = 64 * s, p = pad * 0.65;
+    ctx.save(); ctx.strokeStyle = accentCol; ctx.lineWidth = 4 * s;
+    [[p,p,1,1],[w-p,p,-1,1],[p,h-p,1,-1],[w-p,h-p,-1,-1]].forEach(([x,y,dx,dy]) => {
+      ctx.beginPath(); ctx.moveTo(x+dx*b,y); ctx.lineTo(x,y); ctx.lineTo(x,y+dy*b); ctx.stroke();
+    }); ctx.restore();
+  }
+  if (theme.layout === 'spotlight-glow') {
+    ctx.save();
+    for (let i = 3; i >= 1; i--) {
+      ctx.beginPath(); ctx.arc(cx, h * 0.42, i * 130 * s, 0, Math.PI * 2);
+      ctx.strokeStyle = accentCol; ctx.globalAlpha = 0.08 * (4 - i); ctx.lineWidth = 6 * s; ctx.stroke();
+    } ctx.restore();
+  }
 
   if (data.churchName || logoImg) {
     drawLogoAndChurch(ctx, accentCol, pad + 26 * s, pad + 18 * s, s);
@@ -819,7 +933,7 @@ function drawTemplate(canvas, theme, data) {
   const maxTitleW = speakerImg && align === 'left' ? w * 0.62 : w - pad * 2.2;
   const maxContentW = w - pad * 2.4;
 
-  const footerTop = onBanner ? h * 0.78 : h - pad * 2.1;
+  const footerTop = onBanner ? h * 0.78 : h - pad * 2.25;
   const headerBot = pad + 84 * s;
   const availH = footerTop - headerBot;
 
@@ -861,26 +975,30 @@ function drawTemplate(canvas, theme, data) {
     verseLines.forEach(line => { y += verseSize * 1.15; ctx.fillText(line, tx, y); y += verseSize * 0.33; });
   }
 
+  // DRAW QRs FIRST TO KNOW WIDTH RESERVED
+  const qrReserve = drawMultiQrCodes(ctx, data.qrs, w, h, s, onBanner);
+
   const infoColor = onBanner ? theme.bannerText : accentCol;
   const subColor = onBanner ? theme.bannerText : textCol;
   const dt = [data.date, data.time].filter(Boolean).join('  |  ');
   const subLine = [data.speaker, data.venue].filter(Boolean).join('  •  ');
   const footX = hasQr ? pad : (align === 'left' ? pad : (align === 'right' ? w - pad : cx));
+  const footMaxW = hasQr ? Math.max(220, w - pad - qrReserve - 24 * s) : w - pad * 2;
   ctx.textAlign = hasQr ? 'left' : align;
 
   const baseY = onBanner ? (subLine ? h * 0.87 : h * 0.90) : (subLine ? h - pad * 1.65 : h - pad * 1.25);
   if (dt) {
     ctx.fillStyle = infoColor;
-    ctx.font = `700 ${Math.round(33 * s)}px "Montserrat", "Noto Sans Telugu", sans-serif`;
+    const dtSize = fitFont(ctx, dt, footMaxW, Math.round(33 * s), `"Montserrat", "Noto Sans Telugu", sans-serif`, '700');
+    ctx.font = `700 ${dtSize}px "Montserrat", "Noto Sans Telugu", sans-serif`;
     ctx.fillText(dt, footX, baseY);
   }
   if (subLine) {
     ctx.fillStyle = subColor;
-    ctx.font = `500 ${Math.round(24 * s)}px "Poppins", "Noto Sans Telugu", sans-serif`;
-    ctx.fillText(subLine, footX, baseY + 42 * s);
+    const sSize = fitFont(ctx, subLine, footMaxW, Math.round(23 * s), `"Poppins", "Noto Sans Telugu", sans-serif`, '500');
+    ctx.font = `500 ${sSize}px "Poppins", "Noto Sans Telugu", sans-serif`;
+    ctx.fillText(subLine, footX, baseY + 40 * s);
   }
-
-  drawQrCode(ctx, data, w, h, s, onBanner);
 }
 
 async function renderCurrentBatch() {
